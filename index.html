@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPAS SMKN 4 — Portal Tugas &amp; Edukasi Sampah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- LOGIN VIEW -->
+    <section id="login-view" class="login-wrapper">
+      <div class="login-card">
+        <div class="brand-header">
+          <div class="brand-badge">SMKN 4</div>
+          <h1>IPAS SMKN 4</h1>
+          <p>Portal Tugas Ilmu Pengetahuan Alam &amp; Sosial dan Game Edukasi Pengelolaan Sampah</p>
+        </div>
+
+        <div class="role-tabs" role="tablist">
+          <button type="button" class="role-tab active" data-role="siswa" id="tab-siswa">Masuk sebagai Siswa</button>
+          <button type="button" class="role-tab" data-role="guru" id="tab-guru">Masuk sebagai Guru</button>
+        </div>
+
+        <form id="login-form" class="login-form">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" placeholder="Masukkan username" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Masukkan password" required autocomplete="current-password" />
+          </div>
+          <div id="login-error" class="error-msg hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Masuk ke Halaman Utama</button>
+        </form>
+
+        <div class="demo-accounts">
+          <p class="demo-title">Akun Demo (untuk uji coba):</p>
+          <div class="demo-grid">
+            <div class="demo-box">
+              <strong>Guru:</strong> <code>guru</code> / <code>guru123</code>
+            </div>
+            <div class="demo-box">
+              <strong>Siswa:</strong> <code>siswa1</code>, <code>siswa2</code>, <code>siswa3</code> / <code>siswa123</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN APP SHELL (Hidden until login) -->
+    <div id="main-shell" class="main-shell hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-badge small">SMKN 4</div>
+          <div>
+            <div class="topbar-title">IPAS SMKN 4</div>
+            <div class="topbar-subtitle" id="user-role-label">Portal Pembelajaran</div>
+          </div>
+        </div>
+        <nav class="topbar-nav" id="topbar-nav"></nav>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <span class="user-avatar" id="user-avatar">U</span>
+            <div class="user-meta">
+              <span class="user-name" id="user-display-name">Pengguna</span>
+              <span class="user-role-tag" id="user-role-tag">Siswa</span>
+            </div>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Keluar</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- ==================== GURU VIEW ==================== -->
+        <section id="guru-view" class="role-view hidden">
+          <!-- Guru Sub-tab: Tugas & Penilaian -->
+          <div id="guru-tab-tugas" class="tab-panel active">
+            <div class="page-header">
+              <div>
+                <h2>Manajemen Tugas IPAS</h2>
+                <p>Tambahkan tugas baru untuk siswa SMK dan berikan penilaian.</p>
+              </div>
+            </div>
+
+            <div class="grid-2-asymmetric">
+              <!-- Form Tambah Tugas -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>Tambah Tugas Baru</h3>
+                </div>
+                <form id="add-task-form" class="stack-form">
+                  <div class="form-group">
+                    <label for="task-title">Judul Tugas</label>
+                    <input type="text" id="task-title" placeholder="Contoh: Analisis Limbah Organik di Sekolah" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="task-topic">Topik / Materi IPAS</label>
+                    <select id="task-topic">
+                      <option value="Ekosistem & Lingkungan">Ekosistem &amp; Lingkungan</option>
+                      <option value="Pengelolaan Sampah & Daur Ulang">Pengelolaan Sampah &amp; Daur Ulang</option>
+                      <option value="Zat & Perubahannya">Zat &amp; Perubahannya</option>
+                      <option value="Energi & Perubahannya">Energi &amp; Perubahannya</option>
+                      <option value="Interaksi Sosial & Ekonomi">Interaksi Sosial &amp; Ekonomi</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="task-deadline">Batas Waktu (Deadline)</label>
+                    <input type="date" id="task-deadline" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="task-desc">Deskripsi &amp; Instruksi</label>
+                    <textarea id="task-desc" rows="3" placeholder="Jelaskan instruksi pengerjaan tugas..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Simpan &amp; Terbitkan Tugas</button>
+                </form>
+              </div>
+
+              <!-- Daftar Tugas & Pengumpulan -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>Daftar Tugas &amp; Penilaian Siswa</h3>
+                  <span class="badge" id="guru-task-count">0 Tugas</span>
+                </div>
+                <div id="guru-task-list" class="task-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guru Sub-tab: Pantau Game Pairs -->
+          <div id="guru-tab-game" class="tab-panel hidden">
+            <div class="page-header">
+              <div>
+                <h2>Kontrol &amp; Pantau Game Pairs IPAS</h2>
+                <p>Generate game baru, mulai permainan secara serentak, dan pantau progres siswa secara langsung.</p>
+              </div>
+              <div class="game-controls">
+                <span class="status-pill" id="guru-game-status-pill">Status: Menunggu</span>
+                <button type="button" id="guru-start-game-btn" class="btn btn-primary">Mulai Game Sekarang</button>
+                <button type="button" id="guru-finish-game-btn" class="btn btn-secondary hidden">Akhiri &amp; Tampilkan Podium</button>
+                <button type="button" id="guru-reset-game-btn" class="btn btn-outline">Reset Sesi Game</button>
+              </div>
+            </div>
+
+            <!-- Generator Game Baru untuk Guru -->
+            <div class="card" style="margin-bottom: 1.25rem;">
+              <div class="card-header">
+                <h3>Generate Game Baru</h3>
+                <span class="badge badge-accent" id="guru-active-theme-badge">Tema: Pengelolaan Sampah (6 Pasang)</span>
+              </div>
+              <form id="generate-game-form" class="game-controls" style="justify-content: space-between;">
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap; flex:1;">
+                  <div class="form-group" style="margin-bottom:0; min-width:180px; flex:1;">
+                    <label for="gen-game-type">Jenis Game</label>
+                    <select id="gen-game-type">
+                      <option value="pairs">Game Pairs (Cocokkan Kartu)</option>
+                      <option value="quiz">Kuis Cepat IPAS (Pilihan Ganda)</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0; min-width:200px; flex:1;">
+                    <label for="gen-game-theme">Pilih Tema Materi IPAS</label>
+                    <select id="gen-game-theme">
+                      <option value="sampah">Pengelolaan Sampah &amp; Daur Ulang</option>
+                      <option value="energi">Energi &amp; Perubahannya</option>
+                      <option value="ekosistem">Ekosistem &amp; Lingkungan</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0; min-width:150px;">
+                    <label for="gen-game-pairs">Jumlah Item / Soal</label>
+                    <select id="gen-game-pairs">
+                      <option value="4">4 Item / Soal</option>
+                      <option value="6" selected>6 Item / Soal</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-secondary" style="align-self:flex-end;">Generate &amp; Edit Game</button>
+              </form>
+            </div>
+
+            <!-- Editor Konten Game (Diarahkan setelah Generate) -->
+            <div id="guru-game-editor" class="card" style="margin-bottom: 1.25rem;">
+              <div class="card-header">
+                <h3>Editor Konten Game</h3>
+                <span class="badge" id="guru-editor-type-badge">Mode: Game Pairs</span>
+              </div>
+              <div id="guru-editor-list" class="task-list" style="margin-bottom: 1rem;"></div>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button type="button" id="guru-add-item-btn" class="btn btn-outline btn-sm">+ Tambah Item / Soal</button>
+                <button type="button" id="guru-save-editor-btn" class="btn btn-primary btn-sm">Simpan Perubahan Game</button>
+              </div>
+            </div>
+
+            <div class="grid-2-equal">
+              <div class="card">
+                <div class="card-header">
+                  <h3>Siswa di Ruang Tunggu / Sedang Bermain</h3>
+                  <span class="badge" id="guru-player-count">0 Siswa</span>
+                </div>
+                <div id="guru-live-players" class="live-player-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>Papan Peringkat Langsung</h3>
+                  <span class="badge badge-accent">Tercepat di Atas</span>
+                </div>
+                <div id="guru-leaderboard" class="leaderboard-list"></div>
+              </div>
+            </div>
+
+            <!-- Podium Guru View -->
+            <div id="guru-podium-section" class="card podium-card hidden">
+              <div class="card-header">
+                <h3>Podium Juara Game Pairs IPAS</h3>
+              </div>
+              <div id="guru-podium-stage" class="podium-stage"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SISWA VIEW ==================== -->
+        <section id="siswa-view" class="role-view hidden">
+          <!-- Siswa Sub-tab: Game Pairs (Halaman Utama / Ruang Tunggu) -->
+          <div id="siswa-tab-game" class="tab-panel active">
+            <!-- Waiting Room -->
+            <div id="siswa-waiting-room" class="card waiting-card">
+              <div class="waiting-illustration">⏳</div>
+              <h2>Ruang Tunggu Game Pairs IPAS</h2>
+              <p id="siswa-waiting-text">
+                Anda sudah masuk ke halaman utama. Silakan tunggu hingga <strong>Guru</strong> menekan tombol <strong>Mulai Game</strong>. Semua siswa akan mengerjakan secara bersamaan!
+              </p>
+              <div class="waiting-meta">
+                <span class="status-pill status-waiting">Menunggu Instruksi Guru</span>
+                <span class="waiting-players-info" id="siswa-waiting-count">0 siswa siap di ruang tunggu</span>
+              </div>
+            </div>
+
+            <!-- Active Game Area -->
+            <div id="siswa-game-area" class="hidden">
+              <div class="game-hud card">
+                <div class="hud-item">
+                  <span class="hud-label">Pasangan</span>
+                  <span class="hud-value" id="hud-pairs">0 / 6</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">Langkah</span>
+                  <span class="hud-value" id="hud-moves">0</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">Waktu</span>
+                  <span class="hud-value" id="hud-timer">00:00</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">Skor</span>
+                  <span class="hud-value" id="hud-score">0</span>
+                </div>
+              </div>
+
+              <div id="pairs-board" class="pairs-board"></div>
+              <div id="quiz-board" class="card hidden" style="max-width:720px; margin:0 auto;"></div>
+            </div>
+
+            <!-- Game Finished / Podium & Leaderboard -->
+            <div id="siswa-result-area" class="hidden">
+              <div class="card podium-card">
+                <div class="card-header">
+                  <h3>Podium Juara — Game Pairs Sampah</h3>
+                  <span class="badge badge-accent" id="siswa-my-rank-badge">Selesai</span>
+                </div>
+                <div id="siswa-podium-stage" class="podium-stage"></div>
+              </div>
+
+              <div class="card" style="margin-top: 1.25rem;">
+                <div class="card-header">
+                  <h3>Papan Peringkat (Selesai Duluan di Atas)</h3>
+                </div>
+                <div id="siswa-leaderboard" class="leaderboard-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Siswa Sub-tab: Tugas IPAS -->
+          <div id="siswa-tab-tugas" class="tab-panel hidden">
+            <div class="page-header">
+              <div>
+                <h2>Tugas Mata Pelajaran IPAS</h2>
+                <p>Lihat tugas dari guru, kirimkan jawaban Anda, dan pantau nilai Anda.</p>
+              </div>
+            </div>
+            <div id="siswa-task-list" class="task-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
